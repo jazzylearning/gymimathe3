@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17-Tage Lernplan – Gymiprüfung Mathematik ZAP1 Zürich</title>
+<style>
+:root{--p:#1a56db;--pd:#1e3a5f;--acc:#0891b2;--ok:#059669;--okbg:#d1fae5;--warn:#d97706;--wbg:#fef3c7;--err:#dc2626;--light:#f0f4f8;--white:#fff;--dark:#1e293b;--gray:#64748b;--brd:#e2e8f0;--sh:0 2px 12px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--light);color:#334155;line-height:1.7;font-size:16px}
+/* HERO */
+.hero{background:linear-gradient(135deg,#1e3a5f 0%,#0891b2 50%,#059669 100%);color:#fff;padding:2.5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.05) 0%,transparent 70%);animation:pulse 8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.hero h1{font-size:2rem;margin-bottom:.4rem;position:relative}
+.hero .sub{opacity:.9;max-width:650px;margin:0 auto;font-size:1rem;position:relative}
+.countdown{display:inline-flex;gap:1rem;margin-top:1rem;position:relative}
+.countdown .cd-item{background:rgba(255,255,255,.15);backdrop-filter:blur(4px);border-radius:10px;padding:.5rem 1rem;min-width:70px}
+.countdown .cd-num{font-size:1.8rem;font-weight:800;display:block;line-height:1.2}
+.countdown .cd-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;opacity:.8}
+/* NAV */
+.nav{background:var(--white);position:sticky;top:0;z-index:100;box-shadow:var(--sh);border-bottom:3px solid var(--acc);overflow-x:auto}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;gap:0;white-space:nowrap}
+.nav-inner a{padding:.7rem .6rem;text-decoration:none;color:var(--gray);font-weight:600;font-size:.75rem;border-bottom:3px solid transparent;transition:.2s;flex-shrink:0}
+.nav-inner a:hover,.nav-inner a.active{color:var(--p);border-bottom-color:var(--acc);background:var(--light)}
+.nav-inner a.done{color:var(--ok)}
+/* CONTAINER */
+.container{max-width:1000px;margin:0 auto;padding:1.5rem 1rem}
+/* PROGRESS BAR */
+.progress-wrap{background:var(--white);border-radius:12px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--sh)}
+.progress-wrap h3{font-size:1rem;color:var(--pd);margin-bottom:.5rem}
+.pbar{background:#e2e8f0;border-radius:99px;height:20px;overflow:hidden;position:relative}
+.pbar-fill{background:linear-gradient(90deg,var(--acc),var(--ok));height:100%;border-radius:99px;transition:width .5s;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:.7rem;font-weight:700;color:#fff;min-width:30px}
+.progress-days{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.progress-days .pd{width:32px;height:32px;border-radius:50%;background:var(--light);border:2px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--gray);cursor:pointer;transition:.2s}
+.progress-days .pd.today{border-color:var(--acc);background:#e0f7fa;color:var(--acc)}
+.progress-days .pd.completed{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+/* DAY CARD */
+.day{background:var(--white);border-radius:14px;margin-bottom:2rem;box-shadow:var(--sh);overflow:hidden;border:1px solid var(--brd)}
+.day-header{padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;cursor:pointer;user-select:none;transition:.2s}
+.day-header:hover{background:var(--light)}
+.day-num{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:#fff;flex-shrink:0}
+.day-info{flex:1}
+.day-info .date{font-size:.8rem;color:var(--gray)}
+.day-info .title{font-size:1.15rem;font-weight:700;color:var(--pd)}
+.day-info .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem}
+.day-info .tag{font-size:.7rem;padding:2px 8px;border-radius:99px;font-weight:600}
+.tag-arith{background:#dbeafe;color:#1d4ed8}
+.tag-geo{background:#fce7f3;color:#be185d}
+.tag-mass{background:#fef3c7;color:#92400e}
+.tag-text{background:#d1fae5;color:#065f46}
+.tag-exam{background:#fee2e2;color:#991b1b}
+.day-toggle{font-size:1.5rem;color:var(--gray);transition:.3s}
+.day.open .day-toggle{transform:rotate(180deg)}
+.day-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--brd);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;flex-shrink:0;font-size:1rem}
+.day-check.checked{background:var(--ok);border-color:var(--ok);color:#fff}
+.day-body{display:none;padding:0 1.5rem 1.5rem;animation:fadeIn .3s}
+.day.open .day-body{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+/* CONTENT BLOCKS */
+.block{border-radius:10px;padding:1rem 1.2rem;margin:.8rem 0}
+.th{background:#eff6ff;border:1px solid #bfdbfe}.th::before{content:'📘 Theorie & Hintergrundwissen';display:block;font-weight:700;color:var(--p);margin-bottom:.5rem;font-size:.95rem}
+.tip{background:var(--okbg);border:1px solid #6ee7b7}.tip::before{content:'💡 Tipps & Tricks';display:block;font-weight:700;color:var(--ok);margin-bottom:.3rem;font-size:.95rem}
+.fm{background:#fff7ed;border:2px solid #fdba74}.fm::before{content:'📐 Formel';display:block;font-weight:700;color:var(--warn);margin-bottom:.3rem;font-size:.95rem}
+.fm code{background:rgba(255,255,255,.6);padding:2px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:1.05em}
+.ex-block{border:2px solid var(--p);border-radius:10px;padding:1.2rem;margin:1rem 0}
+.ex-block>h4{color:var(--p);margin-bottom:.8rem;font-size:1.05rem}
+.exercise{background:var(--light);border-radius:8px;padding:.8rem 1rem;margin-bottom:.6rem}
+.exercise .q{font-weight:600;margin-bottom:.2rem}
+.exercise .sub{margin-left:1rem;margin-top:.2rem}
+details{margin-top:.4rem}
+details summary{cursor:pointer;color:var(--p);font-weight:600;font-size:.85rem;padding:.2rem 0;user-select:none}
+details summary:hover{color:var(--acc)}
+details .sol{background:var(--okbg);border-radius:6px;padding:.6rem .8rem;margin-top:.4rem;border:1px solid #86efac}
+details .sol strong{color:var(--ok)}
+.bg{background:#faf5ff;border:1px solid #d8b4fe;border-radius:10px;padding:1rem 1.2rem;margin:.8rem 0}.bg::before{content:'🧠 Hintergrundwissen';display:block;font-weight:700;color:#7c3aed;margin-bottom:.3rem;font-size:.95rem}
+.motivation{background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:10px;padding:1rem 1.2rem;margin:.8rem 0;text-align:center;font-style:italic;font-size:1.05rem;color:#92400e;border:1px solid #fcd34d}
+/* TABLES */
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.92rem}
+th,td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--brd)}
+th{background:var(--p);color:#fff;font-weight:600;font-size:.85rem}
+tr:nth-child(even){background:var(--light)}
+/* MISC */
+ul,ol{margin-left:1.3rem;margin-bottom:.5rem}
+li{margin-bottom:.2rem}
+.math{text-align:center;font-family:'Courier New',monospace;font-size:1.1rem;padding:.5rem;background:var(--light);border-radius:6px;margin:.5rem 0;letter-spacing:1px}
+hr{border:none;border-top:2px solid var(--brd);margin:1.5rem 0}
+/* COLOR CODES FOR DAYS */
+.c1{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.c2{background:linear-gradient(135deg,#6366f1,#4f46e5)}
+.c3{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+.c4{background:linear-gradient(135deg,#a855f7,#9333ea)}
+.c5{background:linear-gradient(135deg,#d946ef,#c026d3)}
+.c6{background:linear-gradient(135deg,#ec4899,#db2777)}
+.c7{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+.c8{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.c9{background:linear-gradient(135deg,#f97316,#ea580c)}
+.c10{background:linear-gradient(135deg,#eab308,#ca8a04)}
+.c11{background:linear-gradient(135deg,#84cc16,#65a30d)}
+.c12{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.c13{background:linear-gradient(135deg,#10b981,#059669)}
+.c14{background:linear-gradient(135deg,#14b8a6,#0d9488)}
+.c15{background:linear-gradient(135deg,#06b6d4,#0891b2)}
+.c16{background:linear-gradient(135deg,#0ea5e9,#0284c7)}
+.c17{background:linear-gradient(135deg,#dc2626,#991b1b)}
+footer{background:var(--pd);color:rgba(255,255,255,.8);text-align:center;padding:1.5rem;margin-top:2rem;font-size:.85rem}
+footer a{color:var(--acc)}
+@media(max-width:768px){.hero h1{font-size:1.5rem}.countdown .cd-item{padding:.4rem .6rem;min-width:55px}.countdown .cd-num{font-size:1.3rem}.day-header{padding:.8rem 1rem}.day-body{padding:0 1rem 1rem}.block,.ex-block{padding:.8rem}}
+@media print{.nav,.progress-wrap,.day-check,.day-toggle{display:none}.day-body{display:block!important}.hero{padding:1rem;break-after:page}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<h1>📚 17-Tage Lernplan – Gymiprüfung Mathematik</h1>
+<p class="sub">Zentrale Aufnahmeprüfung ZAP1 · Langgymnasium Kanton Zürich · ab 6. Primarklasse</p>
+<div class="countdown" id="countdown">
+<div class="cd-item"><span class="cd-num" id="cd-days">17</span><span class="cd-label">Tage</span></div>
+<div class="cd-item"><span class="cd-num" id="cd-hrs">0</span><span class="cd-label">Stunden</span></div>
+<div class="cd-item"><span class="cd-num" id="cd-min">0</span><span class="cd-label">Minuten</span></div>
+</div>
+</div>
+
+<div class="nav"><div class="nav-inner" id="navInner"></div></div>
+
+<div class="container">
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+<h3>📊 Dein Fortschritt: <span id="progText">0 / 17 Tage</span></h3>
+<div class="pbar"><div class="pbar-fill" id="progBar" style="width:0%">0%</div></div>
+<div class="progress-days" id="progDays"></div>
+</div>
+
+<!-- ============================== DAY 1 ============================== -->
+<div class="day" id="day1">
+<div class="day-header" onclick="toggleDay(1)">
+<div class="day-num c1">1</div>
+<div class="day-info">
+<div class="date">Montag, 9. Februar 2026</div>
+<div class="title">Grundoperationen & Rechengesetze</div>
+<div class="tags"><span class="tag tag-arith">Arithmetik</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(1)" id="chk1">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Jede Reise beginnt mit dem ersten Schritt.» – Heute legst du das Fundament! 💪</div>
+
+<div class="th">
+<h4>Fachbegriffe der vier Grundoperationen</h4>
+<table>
+<tr><th>Operation</th><th>Begriffe</th><th>Beispiel</th></tr>
+<tr><td>Addition (+)</td><td><strong>Summand + Summand = Summe</strong></td><td>12 + 8 = 20</td></tr>
+<tr><td>Subtraktion (−)</td><td>Minuend − Subtrahend = <strong>Differenz</strong></td><td>20 − 8 = 12</td></tr>
+<tr><td>Multiplikation (×)</td><td><strong>Faktor × Faktor = Produkt</strong></td><td>5 × 4 = 20</td></tr>
+<tr><td>Division (÷)</td><td>Dividend ÷ Divisor = <strong>Quotient</strong></td><td>20 ÷ 4 = 5</td></tr>
+</table>
+<p><strong>Zahlenraum:</strong> bis 1'000'000 (eine Million)</p>
+
+<h4>Rechenreihenfolge (Punkt vor Strich)</h4>
+<ol>
+<li><strong>Klammern</strong> zuerst (von innen nach aussen)</li>
+<li><strong>Punkt-Rechnungen</strong> (× und ÷) von links nach rechts</li>
+<li><strong>Strich-Rechnungen</strong> (+ und −) von links nach rechts</li>
+</ol>
+
+<h4>Die drei Rechengesetze</h4>
+<p><strong>Kommutativgesetz:</strong> <code>a + b = b + a</code> und <code>a × b = b × a</code></p>
+<p><strong>Assoziativgesetz:</strong> <code>(a + b) + c = a + (b + c)</code></p>
+<p><strong>Distributivgesetz:</strong> <code>a × (b + c) = a × b + a × c</code></p>
+</div>
+
+<div class="bg">
+<p>Die Rechengesetze sind benannt nach lateinischen Wörtern: <em>commutare</em> = vertauschen, <em>associare</em> = verbinden, <em>distribuere</em> = verteilen. An der Gymiprüfung werden sie nicht namentlich abgefragt, aber du musst sie <strong>anwenden</strong> können, um geschickt zu rechnen.</p>
+</div>
+
+<div class="tip">
+<ul>
+<li><strong>25 × 4 = 100</strong> und <strong>125 × 8 = 1'000</strong> – diese Paare auswendig lernen!</li>
+<li>Bei +999: Rechne +1'000 und dann −1</li>
+<li>Bei ×5: Rechne ×10 ÷ 2</li>
+<li>Nutze das Distributivgesetz: 7 × 98 = 7 × 100 − 7 × 2 = 686</li>
+</ul>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 1</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Berechne im Kopf (geschickt rechnen!).</div>
+<div class="sub">a) 25 × 36 × 4 &nbsp;&nbsp;b) 998 + 567 &nbsp;&nbsp;c) 72 × 5 &nbsp;&nbsp;d) 48 × 125 &nbsp;&nbsp;e) 7 × 98</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> (25×4) × 36 = 100 × 36 = <strong>3'600</strong><br>
+<strong>b)</strong> 1'000 + 567 − 2 = <strong>1'565</strong><br>
+<strong>c)</strong> 72 × 10 ÷ 2 = 720 ÷ 2 = <strong>360</strong><br>
+<strong>d)</strong> (48÷8) × (125×8) = 6 × 1'000 = <strong>6'000</strong><br>
+<strong>e)</strong> 7×100 − 7×2 = 700 − 14 = <strong>686</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Berechne – achte auf die Reihenfolge!</div>
+<div class="sub">a) 120 − 4 × 15 + 30<br>b) (120 − 4) × (15 + 30)<br>c) 1'000 − 3 × (80 + 20) ÷ 2<br>d) 48 ÷ 6 + 4 × 3 − 2<br>e) ((5 + 3) × 2 − 6) × 4</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 120 − 60 + 30 = <strong>90</strong><br>
+<strong>b)</strong> 116 × 45 = <strong>5'220</strong><br>
+<strong>c)</strong> 1'000 − 300÷2 = 1'000 − 150 = <strong>850</strong><br>
+<strong>d)</strong> 8 + 12 − 2 = <strong>18</strong><br>
+<strong>e)</strong> (8×2 − 6) × 4 = 10 × 4 = <strong>40</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Setze Klammern, damit die Gleichung stimmt.</div>
+<div class="sub">a) 3 + 5 × 2 = 16 &nbsp;&nbsp;b) 24 ÷ 4 + 2 = 4 &nbsp;&nbsp;c) 10 − 3 × 2 + 1 = 15</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>(3 + 5)</strong> × 2 = 8 × 2 = 16 ✅<br>
+<strong>b)</strong> 24 ÷ <strong>(4 + 2)</strong> = 24 ÷ 6 = 4 ✅<br>
+<strong>c)</strong> (10 − 3) × (2 + 1) = 7 × 3 = 21 ❌ → <strong>(10 − 3) × 2 + 1</strong> = 14 + 1 = 15 ✅
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Welches Rechengesetz wurde angewendet?</div>
+<div class="sub">a) 17 + 83 = 83 + 17<br>b) 4 × (25 × 7) = (4 × 25) × 7<br>c) 6 × 53 = 6 × 50 + 6 × 3</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>Kommutativgesetz</strong> (Vertauschung)<br>
+<strong>b)</strong> <strong>Assoziativgesetz</strong> (Verbindung)<br>
+<strong>c)</strong> <strong>Distributivgesetz</strong> (Verteilung)
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 5: Schriftliche Division (ohne Taschenrechner!).</div>
+<div class="sub">a) 7'896 ÷ 12 &nbsp;&nbsp;b) 15'750 ÷ 25 &nbsp;&nbsp;c) 9'261 ÷ 3</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>658</strong><br>
+<strong>b)</strong> <strong>630</strong><br>
+<strong>c)</strong> <strong>3'087</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 2 ============================== -->
+<div class="day" id="day2">
+<div class="day-header" onclick="toggleDay(2)">
+<div class="day-num c2">2</div>
+<div class="day-info">
+<div class="date">Dienstag, 10. Februar 2026</div>
+<div class="title">Teilbarkeit, Teiler & Vielfache, Runden</div>
+<div class="tags"><span class="tag tag-arith">Arithmetik</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(2)" id="chk2">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Wer die Teilbarkeitsregeln kennt, spart wertvolle Prüfungszeit!» ⏱️</div>
+
+<div class="th">
+<h4>Teilbarkeitsregeln</h4>
+<table>
+<tr><th>Durch</th><th>Regel</th><th>Beispiel</th></tr>
+<tr><td><strong>2</strong></td><td>Letzte Ziffer gerade (0,2,4,6,8)</td><td>346 ✅</td></tr>
+<tr><td><strong>3</strong></td><td>Quersumme durch 3 teilbar</td><td>123→QS 6 ✅</td></tr>
+<tr><td><strong>4</strong></td><td>Letzte 2 Ziffern durch 4 teilbar</td><td>312→12÷4=3 ✅</td></tr>
+<tr><td><strong>5</strong></td><td>Letzte Ziffer 0 oder 5</td><td>475 ✅</td></tr>
+<tr><td><strong>6</strong></td><td>Durch 2 UND 3 teilbar</td><td>132 ✅</td></tr>
+<tr><td><strong>8</strong></td><td>Letzte 3 Ziffern durch 8 teilbar</td><td>1024→024÷8=3 ✅</td></tr>
+<tr><td><strong>9</strong></td><td>Quersumme durch 9 teilbar</td><td>729→QS 18 ✅</td></tr>
+<tr><td><strong>25</strong></td><td>Endet auf 00, 25, 50 oder 75</td><td>675 ✅</td></tr>
+</table>
+
+<h4>Teiler und Vielfache</h4>
+<p><strong>Teiler</strong> von 24: alle Zahlen, die 24 ohne Rest teilen → {1, 2, 3, 4, 6, 8, 12, 24}</p>
+<p><strong>Vielfache</strong> von 6: 6, 12, 18, 24, 30, …</p>
+<p><strong>Quersumme:</strong> Summe aller Ziffern einer Zahl. z.B. QS(479) = 4+7+9 = 20</p>
+
+<h4>Runden</h4>
+<ul>
+<li>Ziffer < 5 → abrunden</li>
+<li>Ziffer ≥ 5 → aufrunden</li>
+<li>Zeichen: <strong>≈</strong></li>
+</ul>
+</div>
+
+<div class="bg">
+<p><strong>Warum ist Teilbarkeit wichtig?</strong> Beim Bruchrechnen musst du Brüche kürzen – dazu brauchst du gemeinsame Teiler. Auch bei Textaufgaben (z.B. «Können 36 Kinder gleichmässig in Gruppen von 8 aufgeteilt werden?») sind Teilbarkeitsregeln nützlich.</p>
+</div>
+
+<div class="tip">
+<ul>
+<li>Teiler systematisch finden: Beginne bei 1 und arbeite dich hoch. Bilde Paare: 1×60, 2×30, 3×20, …</li>
+<li>Wenn die Quersumme durch 9 teilbar ist, dann auch durch 3 (denn 9 ist ein Vielfaches von 3)</li>
+<li>Beim Runden: Unterstreiche die entscheidende Ziffer RECHTS neben der Rundungsstelle</li>
+</ul>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 2</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Finde ALLE Teiler der folgenden Zahlen.</div>
+<div class="sub">a) 36 &nbsp;&nbsp;b) 48 &nbsp;&nbsp;c) 72 &nbsp;&nbsp;d) 100</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> {1,2,3,4,6,9,12,18,36} = 9 Teiler<br>
+<strong>b)</strong> {1,2,3,4,6,8,12,16,24,48} = 10 Teiler<br>
+<strong>c)</strong> {1,2,3,4,6,8,9,12,18,24,36,72} = 12 Teiler<br>
+<strong>d)</strong> {1,2,4,5,10,20,25,50,100} = 9 Teiler
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Prüfe die Teilbarkeit und fülle die Tabelle aus (✅ oder ❌).</div>
+<table>
+<tr><th>Zahl</th><th>durch 3</th><th>durch 4</th><th>durch 6</th><th>durch 8</th><th>durch 9</th></tr>
+<tr><td>252</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+<tr><td>540</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+<tr><td>378</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+<tr><td>1'125</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+</table>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>252</strong> (QS=9): 3✅ 4✅(52÷4=13) 6✅ 8❌(252÷8=31.5) 9✅<br>
+<strong>540</strong> (QS=9): 3✅ 4✅(40÷4=10) 6✅ 8❌(540÷8=67.5) 9✅<br>
+<strong>378</strong> (QS=18): 3✅ 4❌(78÷4=19.5) 6✅ 8❌ 9✅<br>
+<strong>1'125</strong> (QS=9): 3✅ 4❌(25÷4≠) 6❌(ungerade) 8❌ 9✅
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Runde auf die angegebene Stelle.</div>
+<div class="sub">a) 74'568 auf Tausender &nbsp;&nbsp;b) 3.7649 auf Hundertstel<br>c) 199'501 auf Zehntausender &nbsp;&nbsp;d) 0.0452 auf Tausendstel<br>e) 8'495 auf Hunderter &nbsp;&nbsp;f) 5.555 auf Zehntel</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> ≈ <strong>75'000</strong> &nbsp;<strong>b)</strong> ≈ <strong>3.76</strong> &nbsp;<strong>c)</strong> ≈ <strong>200'000</strong><br>
+<strong>d)</strong> ≈ <strong>0.045</strong> &nbsp;<strong>e)</strong> ≈ <strong>8'500</strong> &nbsp;<strong>f)</strong> ≈ <strong>5.6</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Schreibe die ersten 6 gemeinsamen Vielfachen von 4 und 6.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+Vielfache von 4: 4, 8, <strong>12</strong>, 16, 20, <strong>24</strong>, 28, 32, <strong>36</strong>, 40, 44, <strong>48</strong>, 52, 56, <strong>60</strong>, 64, 68, <strong>72</strong>…<br>
+Gemeinsame Vielfache: <strong>12, 24, 36, 48, 60, 72</strong> (= Vielfache von 12, dem kgV)
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 5: Welche Zahl bin ich?</div>
+<div class="sub">a) Ich bin durch 3 und durch 5 teilbar, liege zwischen 40 und 50.<br>
+b) Ich bin die kleinste Zahl mit genau 6 Teilern.<br>
+c) Meine Quersumme ist 15, ich bin durch 4 teilbar und liege zwischen 100 und 200.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> Durch 3 und 5 → durch 15 teilbar. Zwischen 40 und 50: <strong>45</strong><br>
+<strong>b)</strong> 12 hat Teiler {1,2,3,4,6,12} = 6 Teiler → <strong>12</strong><br>
+<strong>c)</strong> QS=15 und durch 4 teilbar: 168 (QS=15, 68÷4=17✅) → <strong>168</strong> (auch 132 möglich: QS=6≠15, also nein. 156: QS=12≠. 168 ✅)
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 3 ============================== -->
+<div class="day" id="day3">
+<div class="day-header" onclick="toggleDay(3)">
+<div class="day-num c3">3</div>
+<div class="day-info">
+<div class="date">Mittwoch, 11. Februar 2026</div>
+<div class="title">Bruchrechnen – Grundlagen</div>
+<div class="tags"><span class="tag tag-arith">Arithmetik</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(3)" id="chk3">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Brüche sind wie Pizza – je mehr Stücke, desto kleiner jedes einzelne!» 🍕</div>
+
+<div class="th">
+<h4>Was ist ein Bruch?</h4>
+<p><strong>Zähler</strong> (oben): Wie viele Teile du hast | <strong>Nenner</strong> (unten): In wie viele Teile das Ganze geteilt wird.</p>
+<p>Relevante Nenner an der ZAP1: <strong>2, 3, 4, 5, 6, 8, 10, 20, 50, 100</strong></p>
+
+<h4>Erweitern</h4>
+<p>Zähler UND Nenner mit der <strong>gleichen Zahl multiplizieren</strong> → Wert bleibt gleich.</p>
+<div class="math">2/3 = (2×4)/(3×4) = 8/12</div>
+
+<h4>Kürzen</h4>
+<p>Zähler UND Nenner durch die <strong>gleiche Zahl dividieren</strong> → Wert bleibt gleich.</p>
+<div class="math">12/18 = (12÷6)/(18÷6) = 2/3</div>
+
+<h4>Brüche vergleichen</h4>
+<p>Brüche auf den <strong>gleichen Nenner</strong> bringen, dann Zähler vergleichen.</p>
+</div>
+
+<div class="bg">
+<p>Das Wort «Bruch» kommt vom lateinischen <em>fractio</em> = Brechen. Im Alltag nutzt du Brüche ständig: ein halber Liter (1/2 l), ein Viertel nach drei (1/4 h), drei Viertel der Klasse (3/4). An der Gymiprüfung sind Brüche in fast jeder Prüfung vertreten!</p>
+</div>
+
+<div class="tip">
+<ul>
+<li>Zum Kürzen: Suche den <strong>grössten gemeinsamen Teiler (ggT)</strong> von Zähler und Nenner</li>
+<li>Beim Vergleichen: Erweitere auf den <strong>kleinsten gemeinsamen Nenner (kgV)</strong></li>
+<li>Merke: Je grösser der Nenner bei gleichem Zähler, desto <strong>kleiner</strong> der Bruch! (1/3 > 1/5)</li>
+</ul>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 3</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Kürze so weit wie möglich.</div>
+<div class="sub">a) 12/18 &nbsp;b) 24/36 &nbsp;c) 45/100 &nbsp;d) 14/56 &nbsp;e) 35/49 &nbsp;f) 27/81</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 2/3 &nbsp;<strong>b)</strong> 2/3 &nbsp;<strong>c)</strong> 9/20 &nbsp;<strong>d)</strong> 1/4 &nbsp;<strong>e)</strong> 5/7 &nbsp;<strong>f)</strong> 1/3
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Erweitere den Bruch auf den angegebenen Nenner.</div>
+<div class="sub">a) 3/4 auf 20 &nbsp;b) 2/5 auf 100 &nbsp;c) 5/6 auf 24 &nbsp;d) 7/8 auf 56</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 15/20 &nbsp;<strong>b)</strong> 40/100 &nbsp;<strong>c)</strong> 20/24 &nbsp;<strong>d)</strong> 49/56
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Ordne vom Kleinsten zum Grössten.</div>
+<div class="sub">a) 3/4, 2/3, 5/6, 7/12<br>b) 1/2, 3/8, 5/6, 2/3</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> Auf 12: 9/12, 8/12, 10/12, 7/12 → <strong>7/12 < 2/3 < 3/4 < 5/6</strong><br>
+<strong>b)</strong> Auf 24: 12/24, 9/24, 20/24, 16/24 → <strong>3/8 < 1/2 < 2/3 < 5/6</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Bruch ↔ Dezimalzahl. Schreibe als Dezimalzahl.</div>
+<div class="sub">a) 3/5 &nbsp;b) 7/20 &nbsp;c) 5/8 &nbsp;d) 17/50 &nbsp;e) 3/4 &nbsp;f) 9/25</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 0.6 &nbsp;<strong>b)</strong> 0.35 &nbsp;<strong>c)</strong> 0.625 &nbsp;<strong>d)</strong> 0.34 &nbsp;<strong>e)</strong> 0.75 &nbsp;<strong>f)</strong> 0.36
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 5: Schreibe als gekürzten Bruch.</div>
+<div class="sub">a) 0.4 &nbsp;b) 0.75 &nbsp;c) 0.125 &nbsp;d) 0.06 &nbsp;e) 0.85</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 4/10 = 2/5 &nbsp;<strong>b)</strong> 75/100 = 3/4 &nbsp;<strong>c)</strong> 125/1000 = 1/8 &nbsp;<strong>d)</strong> 6/100 = 3/50 &nbsp;<strong>e)</strong> 85/100 = 17/20
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 4 ============================== -->
+<div class="day" id="day4">
+<div class="day-header" onclick="toggleDay(4)">
+<div class="day-num c4">4</div>
+<div class="day-info">
+<div class="date">Donnerstag, 12. Februar 2026</div>
+<div class="title">Bruchrechnen – Operationen</div>
+<div class="tags"><span class="tag tag-arith">Arithmetik</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(4)" id="chk4">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Heute wirst du zum Bruch-Profi! Die Formeln sind einfach – Übung macht den Meister.» 🏆</div>
+
+<div class="th">
+<h4>Brüche addieren & subtrahieren</h4>
+<p><strong>Gleicher Nenner:</strong> Zähler addieren/subtrahieren, Nenner bleibt.</p>
+<div class="math">a/n + b/n = (a+b)/n</div>
+<p><strong>Verschiedene Nenner:</strong> Zuerst gleichnamig machen (erweitern auf gemeinsamen Nenner).</p>
+<div class="math">2/3 + 1/4 = 8/12 + 3/12 = 11/12</div>
+
+<h4>Bruch × natürliche Zahl</h4>
+<div class="math">a/b × c = (a × c) / b</div>
+<p>Beispiel: 3/5 × 4 = 12/5 = 2 2/5</p>
+</div>
+
+<div class="tip">
+<ul>
+<li>Ergebnis <strong>immer kürzen</strong>, wenn möglich!</li>
+<li>Unechte Brüche (Zähler > Nenner) als <strong>gemischte Zahl</strong> schreiben: 11/4 = 2 3/4</li>
+<li>Vor dem Multiplizieren: Prüfe ob du <strong>kreuzweise kürzen</strong> kannst (Zähler des einen mit Nenner des anderen)</li>
+</ul>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 4</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Addition & Subtraktion. Kürze das Ergebnis.</div>
+<div class="sub">a) 2/5 + 3/10 &nbsp;b) 5/6 − 1/3 &nbsp;c) 3/4 + 2/3 &nbsp;d) 7/8 − 3/4<br>e) 1/2 + 1/3 + 1/6 &nbsp;f) 5/6 − 1/4 + 1/3</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 4/10+3/10 = <strong>7/10</strong> &nbsp;<strong>b)</strong> 5/6−2/6 = <strong>1/2</strong> &nbsp;<strong>c)</strong> 9/12+8/12 = <strong>17/12 = 1 5/12</strong><br>
+<strong>d)</strong> 7/8−6/8 = <strong>1/8</strong> &nbsp;<strong>e)</strong> 3/6+2/6+1/6 = <strong>6/6 = 1</strong> &nbsp;<strong>f)</strong> 10/12−3/12+4/12 = <strong>11/12</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Multipliziere Bruch × natürliche Zahl.</div>
+<div class="sub">a) 3/8 × 4 &nbsp;b) 5/6 × 3 &nbsp;c) 7/20 × 5 &nbsp;d) 2/3 × 9 &nbsp;e) 5/12 × 8</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 12/8 = <strong>3/2 = 1 1/2</strong> &nbsp;<strong>b)</strong> 15/6 = <strong>5/2 = 2 1/2</strong> &nbsp;<strong>c)</strong> 35/20 = <strong>7/4 = 1 3/4</strong><br>
+<strong>d)</strong> 18/3 = <strong>6</strong> &nbsp;<strong>e)</strong> 40/12 = <strong>10/3 = 3 1/3</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Gemischt. Berechne und kürze.</div>
+<div class="sub">a) 3/4 von 80 &nbsp;b) 2/5 von 350 &nbsp;c) 5/8 von 2 km (in m) &nbsp;d) 3/10 von 1 Stunde (in min)</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 80÷4×3 = <strong>60</strong> &nbsp;<strong>b)</strong> 350÷5×2 = <strong>140</strong> &nbsp;<strong>c)</strong> 2000÷8×5 = <strong>1'250 m</strong> &nbsp;<strong>d)</strong> 60÷10×3 = <strong>18 min</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Textaufgabe mit Brüchen.</div>
+<div class="sub">In einer Klasse mit 24 Kindern sind 3/8 Mädchen. 2/3 der Mädchen spielen Fussball.<br>a) Wie viele Mädchen sind in der Klasse?<br>b) Wie viele Mädchen spielen Fussball?<br>c) Wie viele Jungs sind in der Klasse?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 24 × 3/8 = 72/8 = <strong>9 Mädchen</strong><br>
+<strong>b)</strong> 9 × 2/3 = 18/3 = <strong>6 Mädchen</strong><br>
+<strong>c)</strong> 24 − 9 = <strong>15 Jungs</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 5 ============================== -->
+<div class="day" id="day5">
+<div class="day-header" onclick="toggleDay(5)">
+<div class="day-num c5">5</div>
+<div class="day-info">
+<div class="date">Freitag, 13. Februar 2026</div>
+<div class="title">Dezimalzahlen & Zahlenmuster</div>
+<div class="tags"><span class="tag tag-arith">Arithmetik</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(5)" id="chk5">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Ende der ersten Woche! Arithmetik ist dein Fundament – und das steht!» 🧱</div>
+
+<div class="th">
+<h4>Dezimalzahlen</h4>
+<p><strong>Addition/Subtraktion:</strong> Komma unter Komma, stellengerecht rechnen.</p>
+<p><strong>Multiplikation mit natürlicher Zahl:</strong> Normal multiplizieren, dann Komma setzen.</p>
+<p><strong>Division durch natürliche Zahl:</strong> Normal dividieren, Komma übernehmen.</p>
+
+<h4>Zahlenmuster & Folgen</h4>
+<p>Erkenne die Regel: +, −, ×, ÷, Quadratzahlen, Fibonacci, wechselnde Regeln.</p>
+
+<h4>Terme & einfache Gleichungen</h4>
+<p><strong>Umkehroperationen:</strong> + ↔ − und × ↔ ÷</p>
+<div class="math">3 × ☐ + 5 = 20 → 3 × ☐ = 15 → ☐ = 5</div>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 5</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Dezimalrechnen.</div>
+<div class="sub">a) 3.45 + 12.8 + 0.075 &nbsp;b) 50 − 23.67 &nbsp;c) 4.5 × 8 &nbsp;d) 16.24 ÷ 4 &nbsp;e) 0.36 × 25</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>16.325</strong> &nbsp;<strong>b)</strong> <strong>26.33</strong> &nbsp;<strong>c)</strong> <strong>36</strong> &nbsp;<strong>d)</strong> <strong>4.06</strong> &nbsp;<strong>e)</strong> <strong>9</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Setze die Zahlenfolge fort (3 weitere).</div>
+<div class="sub">a) 3, 7, 11, 15, …<br>b) 2, 6, 18, 54, …<br>c) 100, 90, 81, 73, 66, …<br>d) 1, 1, 2, 3, 5, 8, …<br>e) 1, 4, 9, 16, 25, …</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> +4: 19, 23, <strong>27</strong> &nbsp;<strong>b)</strong> ×3: 162, 486, <strong>1'458</strong><br>
+<strong>c)</strong> −10,−9,−8,−7: 60, 55, <strong>51</strong> &nbsp;<strong>d)</strong> Fibonacci: 13, 21, <strong>34</strong><br>
+<strong>e)</strong> Quadratzahlen: 36, 49, <strong>64</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Finde ☐.</div>
+<div class="sub">a) ☐ × 7 = 91 &nbsp;b) 144 ÷ ☐ = 12 &nbsp;c) 5 × ☐ − 8 = 37 &nbsp;d) (☐ + 13) × 4 = 100 &nbsp;e) ☐ ÷ 6 + 15 = 27</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> ☐ = <strong>13</strong> &nbsp;<strong>b)</strong> ☐ = <strong>12</strong> &nbsp;<strong>c)</strong> 5×☐=45 → ☐ = <strong>9</strong><br>
+<strong>d)</strong> ☐+13=25 → ☐ = <strong>12</strong> &nbsp;<strong>e)</strong> ☐÷6=12 → ☐ = <strong>72</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Ordne der Grösse nach (kleinste zuerst).</div>
+<div class="sub">0.35 &nbsp; 1/3 &nbsp; 0.3 &nbsp; 3/8 &nbsp; 7/20</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+1/3≈0.333, 3/8=0.375, 7/20=0.35<br>
+<strong>0.3 < 1/3 < 0.35 = 7/20 < 3/8</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 6 ============================== -->
+<div class="day" id="day6">
+<div class="day-header" onclick="toggleDay(6)">
+<div class="day-num c6">6</div>
+<div class="day-info">
+<div class="date">Samstag, 14. Februar 2026</div>
+<div class="title">Repetition Woche 1 – Arithmetik Intensiv</div>
+<div class="tags"><span class="tag tag-arith">Repetition</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(6)" id="chk6">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Repetition ist die Mutter des Lernens! Heute festigst du alles.» 🔁</div>
+
+<div class="tip">
+<p>Heute repetierst du alle Arithmetik-Themen. Löse die Aufgaben <strong>ohne zurückzublättern</strong>. Wo du unsicher bist, markiere das Thema und übe es morgen nochmals.</p>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Repetitionsübungen – Arithmetik komplett</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Kopfrechnen – 2 Minuten Zeit!</div>
+<div class="sub">a) 36 × 25 &nbsp;b) 4'800 ÷ 60 &nbsp;c) 125 × 16 &nbsp;d) 999 + 876 &nbsp;e) 7 × 997</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 900 &nbsp;<strong>b)</strong> 80 &nbsp;<strong>c)</strong> 2'000 &nbsp;<strong>d)</strong> 1'875 &nbsp;<strong>e)</strong> 6'979
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Brüche & Dezimalzahlen gemischt.</div>
+<div class="sub">a) 3/4 + 0.5 = ? (als Dezimalzahl) &nbsp;b) 1/3 von 270 &nbsp;c) 2/5 × 6 − 1/2 &nbsp;d) 0.875 als Bruch</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 0.75 + 0.5 = <strong>1.25</strong> &nbsp;<strong>b)</strong> <strong>90</strong> &nbsp;<strong>c)</strong> 12/5 − 1/2 = 24/10−5/10 = <strong>19/10 = 1.9</strong> &nbsp;<strong>d)</strong> 875/1000 = <strong>7/8</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Textaufgabe.</div>
+<div class="sub">Anna hat 240 Fr. Sie gibt 1/3 für Bücher aus und 1/4 des Rests für ein Geschenk. Wie viel Geld hat sie noch?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+Bücher: 240 × 1/3 = 80 Fr. → Rest: 240 − 80 = 160 Fr.<br>
+Geschenk: 160 × 1/4 = 40 Fr. → Rest: 160 − 40 = <strong>120 Fr.</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Ist 3'564 durch 2, 3, 4, 6, 8, 9 teilbar?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+QS = 3+5+6+4 = 18 → durch 3 ✅ und 9 ✅<br>
+Gerade → durch 2 ✅ → mit QS durch 3: durch 6 ✅<br>
+64÷4=16 → durch 4 ✅<br>
+564÷8=70.5 → durch 8 ❌
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 7 ============================== -->
+<div class="day" id="day7">
+<div class="day-header" onclick="toggleDay(7)">
+<div class="day-num c7">7</div>
+<div class="day-info">
+<div class="date">Sonntag, 15. Februar 2026</div>
+<div class="title">Geometrie – Grundbegriffe & Winkel</div>
+<div class="tags"><span class="tag tag-geo">Geometrie</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(7)" id="chk7">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Willkommen in der Welt der Formen! Nimm dein Geodreieck bereit.» 📏</div>
+
+<div class="th">
+<h4>Grundbegriffe</h4>
+<table>
+<tr><th>Begriff</th><th>Symbol</th><th>Erklärung</th></tr>
+<tr><td>Punkt</td><td>A, B, C</td><td>Ort ohne Ausdehnung</td></tr>
+<tr><td>Strecke</td><td>[AB]</td><td>Verbindung mit Anfang & Ende</td></tr>
+<tr><td>Gerade</td><td>g, h</td><td>Unendlich lang, kein Ende</td></tr>
+<tr><td>Parallel</td><td>//</td><td>Gleicher Abstand, treffen sich nie</td></tr>
+<tr><td>Senkrecht</td><td>⊥</td><td>90°-Winkel</td></tr>
+<tr><td>Winkel</td><td>∠</td><td>Schenkel treffen sich im Scheitel</td></tr>
+</table>
+<h4>Winkelarten</h4>
+<p>Spitzer W. (0°–90°) | Rechter W. (90°) | Stumpfer W. (90°–180°) | Gestreckter W. (180°) | Vollwinkel (360°)</p>
+<h4>Dreiecke</h4>
+<p><strong>Winkelsumme = 180°</strong>. Gleichseitig (3×60°), Gleichschenklig (2 gleiche), Rechtwinklig (1×90°).</p>
+<h4>Vierecke</h4>
+<p><strong>Winkelsumme = 360°</strong>. Quadrat, Rechteck, Parallelogramm, Raute, Trapez.</p>
+</div>
+
+<div class="bg">
+<p>Das Wort «Geometrie» kommt aus dem Griechischen: <em>geo</em> = Erde, <em>metron</em> = Messen. Die alten Ägypter brauchten Geometrie, um nach den Nilüberschwemmungen ihre Felder neu zu vermessen. An der Gymiprüfung macht Geometrie oft 30–40% der Punkte aus!</p>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 7</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Nenne die fehlenden Winkel.</div>
+<div class="sub">a) Dreieck: α=65°, β=40°, γ=? &nbsp;b) Dreieck: α=90°, β=35°, γ=?<br>c) Viereck: 80°, 110°, 95°, ?=</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 180°−65°−40° = <strong>75°</strong> &nbsp;<strong>b)</strong> 180°−90°−35° = <strong>55°</strong> &nbsp;<strong>c)</strong> 360°−80°−110°−95° = <strong>75°</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Richtig oder falsch?</div>
+<div class="sub">a) Ein Quadrat ist auch ein Rechteck. &nbsp;b) Ein Rechteck ist auch ein Quadrat.<br>c) Ein Quadrat hat 4 Symmetrieachsen. &nbsp;d) Jedes Parallelogramm ist achsensymmetrisch.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>Richtig</strong> ✅ &nbsp;<strong>b)</strong> <strong>Falsch</strong> ❌ (nur wenn alle Seiten gleich) &nbsp;<strong>c)</strong> <strong>Richtig</strong> ✅ &nbsp;<strong>d)</strong> <strong>Falsch</strong> ❌ (nur drehsymmetrisch)
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Zeichne mit Geodreieck (praktische Übung!).</div>
+<div class="sub">a) Eine Strecke AB = 7.5 cm<br>b) Einen Winkel von 55° an Punkt A<br>c) Eine Senkrechte durch einen Punkt P auf eine Gerade g<br>d) Ein Rechteck mit a=6 cm und b=4 cm</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+Kontrolliere deine Zeichnung: Miss nach!<br>
+<strong>a)</strong> Strecke muss genau 7.5 cm sein (±1mm)<br>
+<strong>b)</strong> Winkel muss 55° messen (±1°)<br>
+<strong>c)</strong> Senkrechte bildet mit g einen 90°-Winkel<br>
+<strong>d)</strong> Alle Winkel 90°, Seiten 6 und 4 cm
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Wie viele Symmetrieachsen haben diese Figuren?</div>
+<div class="sub">a) Gleichseitiges Dreieck &nbsp;b) Gleichschenkliges Dreieck &nbsp;c) Rechteck &nbsp;d) Regelmässiges Sechseck &nbsp;e) Kreis</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 3 &nbsp;<strong>b)</strong> 1 &nbsp;<strong>c)</strong> 2 &nbsp;<strong>d)</strong> 6 &nbsp;<strong>e)</strong> unendlich viele
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 8 ============================== -->
+<div class="day" id="day8">
+<div class="day-header" onclick="toggleDay(8)">
+<div class="day-num c8">8</div>
+<div class="day-info">
+<div class="date">Montag, 16. Februar 2026</div>
+<div class="title">Umfang, Fläche & Volumen</div>
+<div class="tags"><span class="tag tag-geo">Geometrie</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(8)" id="chk8">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Formeln auswendig lernen und dann anwenden – das ist der Schlüssel!» 🔑</div>
+
+<div class="fm">
+<h4>Rechteck</h4>
+<code>U = 2 × (a + b)</code> &nbsp;|&nbsp; <code>A = a × b</code>
+</div>
+<div class="fm">
+<h4>Quadrat</h4>
+<code>U = 4 × a</code> &nbsp;|&nbsp; <code>A = a²</code>
+</div>
+<div class="fm">
+<h4>Quader</h4>
+<code>V = a × b × c</code>
+</div>
+<div class="fm">
+<h4>Würfel</h4>
+<code>V = a³</code>
+</div>
+
+<div class="tip">
+<ul>
+<li>Umfang = Länge des «Zauns» → Einheit: cm, m, km</li>
+<li>Fläche = Grösse der «Wiese» → Einheit: cm², m², km²</li>
+<li>Volumen = Inhalt der «Kiste» → Einheit: cm³, m³, dm³</li>
+<li><strong>Rückwärts rechnen:</strong> Wenn A=84 cm² und a=12 cm, dann b = 84÷12 = 7 cm</li>
+</ul>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 8</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Berechne U und A.</div>
+<div class="sub">a) Rechteck: 12 cm × 7 cm &nbsp;b) Quadrat: a=9 cm &nbsp;c) Rechteck: U=42 cm, a=13 cm → b=? A=?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> U=38 cm, A=<strong>84 cm²</strong> &nbsp;<strong>b)</strong> U=36 cm, A=<strong>81 cm²</strong><br>
+<strong>c)</strong> 2×(13+b)=42 → b=<strong>8 cm</strong>, A=13×8=<strong>104 cm²</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Berechne das Volumen.</div>
+<div class="sub">a) Würfel: a=6 cm &nbsp;b) Quader: 10×4×5 cm &nbsp;c) Quader: V=240 cm³, a=10, b=6 → c=?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>216 cm³</strong> &nbsp;<strong>b)</strong> <strong>200 cm³</strong> &nbsp;<strong>c)</strong> 240÷60 = <strong>4 cm</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Zusammengesetzte Figuren.</div>
+<div class="sub">Ein L-förmiges Grundstück: grosses Rechteck 20×15 m, davon fehlt eine Ecke (Rechteck 8×6 m). Berechne die Fläche und den Umfang.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+Fläche: 20×15 − 8×6 = 300 − 48 = <strong>252 m²</strong><br>
+Umfang: 20+15+12+6+8+9 = <strong>70 m</strong> (zeichne eine Skizze und zähle die Aussenkanten!)
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Ein Aquarium ist 80×40×50 cm.</div>
+<div class="sub">a) Volumen in cm³? &nbsp;b) In Litern? &nbsp;c) Zu 3/4 gefüllt = ? Liter &nbsp;d) Wasserhöhe?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>160'000 cm³</strong> &nbsp;<strong>b)</strong> <strong>160 l</strong> &nbsp;<strong>c)</strong> <strong>120 l</strong> &nbsp;<strong>d)</strong> 3/4 × 50 = <strong>37.5 cm</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 5: Würfelbau (Raumvorstellung).</div>
+<div class="sub">Ein Quader 5×3×4 cm besteht aus 1-cm-Würfeln. a) Total? b) Von aussen sichtbar? c) Verdeckt?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 60 &nbsp;<strong>b)</strong> Innere: 3×1×2=6 → Sichtbar: 60−6 = <strong>54</strong> &nbsp;<strong>c)</strong> <strong>6</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 9 ============================== -->
+<div class="day" id="day9">
+<div class="day-header" onclick="toggleDay(9)">
+<div class="day-num c9">9</div>
+<div class="day-info">
+<div class="date">Dienstag, 17. Februar 2026</div>
+<div class="title">Körper, Netze & Ansichten</div>
+<div class="tags"><span class="tag tag-geo">Geometrie</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(9)" id="chk9">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«3D-Denken ist wie ein Muskel – je mehr du übst, desto stärker wird er!» 🧊</div>
+
+<div class="th">
+<h4>Körper – Ecken, Kanten, Flächen</h4>
+<table>
+<tr><th>Körper</th><th>Ecken</th><th>Kanten</th><th>Flächen</th></tr>
+<tr><td>Würfel</td><td>8</td><td>12</td><td>6 (Quadrate)</td></tr>
+<tr><td>Quader</td><td>8</td><td>12</td><td>6 (Rechtecke)</td></tr>
+<tr><td>Pyramide (quadr.)</td><td>5</td><td>8</td><td>5</td></tr>
+<tr><td>Zylinder</td><td>0</td><td>2</td><td>3</td></tr>
+<tr><td>Kugel</td><td>0</td><td>0</td><td>1</td></tr>
+</table>
+<h4>Netze</h4>
+<p>Würfelnetz = 6 Quadrate (11 verschiedene möglich!). Quadernetz = 3 Paare Rechtecke.</p>
+<h4>Ansichten</h4>
+<p><strong>Aufsicht</strong> (von oben) | <strong>Vorderansicht</strong> | <strong>Seitenansicht</strong> | <strong>Schrägbild</strong> (3D-Zeichnung)</p>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 9</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Benenne den Körper anhand der Beschreibung.</div>
+<div class="sub">a) 6 gleiche quadratische Flächen &nbsp;b) 2 Kreisflächen und 1 Mantelfläche &nbsp;c) 1 Spitze, 4 dreieckige Seitenflächen, 1 Quadrat als Basis</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>Würfel</strong> &nbsp;<strong>b)</strong> <strong>Zylinder</strong> &nbsp;<strong>c)</strong> <strong>Quadratische Pyramide</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Kann man aus diesem Netz einen Würfel falten? (Denke räumlich!)</div>
+<div class="sub">a) T-Form: 4 Quadrate in einer Reihe, je 1 oben und unten am 2. Quadrat<br>b) L-Form: 4 Quadrate in einer Reihe, 2 Quadrate rechts am Ende</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>Ja</strong> ✅ (Kreuzförmig ist ein gültiges Netz)<br>
+<strong>b)</strong> <strong>Ja</strong> ✅ (6 Quadrate, kein Überlapp → prüfe durch gedankliches Falten)
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Zeichne auf Rasterpapier die Aufsicht, Vorderansicht und Seitenansicht eines Quaders mit 4×2×3 Kästchen.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>Aufsicht:</strong> Rechteck 4×2<br>
+<strong>Vorderansicht:</strong> Rechteck 4×3<br>
+<strong>Seitenansicht:</strong> Rechteck 2×3
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Wie viele Würfel sind in einem Schrägbild-Turm?</div>
+<div class="sub">Unten: 3×3=9 Würfel. Mitte: 2×2=4 Würfel. Oben: 1 Würfel. Total?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+9 + 4 + 1 = <strong>14 Würfel</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 10 ============================== -->
+<div class="day" id="day10">
+<div class="day-header" onclick="toggleDay(10)">
+<div class="day-num c10">10</div>
+<div class="day-info">
+<div class="date">Mittwoch, 18. Februar 2026</div>
+<div class="title">Symmetrie, Abbildungen & Koordinaten</div>
+<div class="tags"><span class="tag tag-geo">Geometrie</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(10)" id="chk10">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Spiegeln, Drehen, Verschieben – nach heute hast du die Geometrie im Griff!» 🪞</div>
+
+<div class="th">
+<h4>Abbildungen</h4>
+<ul>
+<li><strong>Verschieben:</strong> Figur in eine Richtung bewegen (alle Punkte gleich weit)</li>
+<li><strong>Spiegeln:</strong> An einer Achse – jeder Punkt hat gleichen Abstand zur Achse</li>
+<li><strong>Drehen:</strong> Um einen Punkt um einen bestimmten Winkel</li>
+<li><strong>Vergrössern/Verkleinern:</strong> Massstab-getreu</li>
+</ul>
+<h4>Koordinatensystem</h4>
+<p>Punkt P(x|y): x = nach rechts, y = nach oben. Beispiel: P(3|5)</p>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 10</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Spiegle die Punkte an der x-Achse (y=0).</div>
+<div class="sub">A(2|3) → A' = ? &nbsp; B(5|−1) → B' = ? &nbsp; C(0|4) → C' = ?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>A'(2|−3)</strong> &nbsp;<strong>B'(5|1)</strong> &nbsp;<strong>C'(0|−4)</strong> (y-Wert ändert Vorzeichen)
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Verschiebe das Dreieck mit den Ecken A(1|1), B(4|1), C(4|3) um 3 nach rechts und 2 nach oben.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>A'(4|3)</strong>, <strong>B'(7|3)</strong>, <strong>C'(7|5)</strong> → alle +3 auf x, +2 auf y
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Ein Rechteck hat Ecken A(1|2), B(7|2), C(7|5). Bestimme D, Umfang und Fläche.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>D(1|5)</strong> | Länge=6, Breite=3 → U=<strong>18</strong>, A=<strong>18</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Zeichne auf Karopapier ein Quadrat mit A(2|1), B(5|1), C(5|4), D(2|4). Spiegle es an der Geraden x=6.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+Abstand von jeder x-Koordinate zu x=6 spiegeln:<br>
+A'(10|1), B'(7|1), C'(7|4), D'(10|4)
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 11 ============================== -->
+<div class="day" id="day11">
+<div class="day-header" onclick="toggleDay(11)">
+<div class="day-num c11">11</div>
+<div class="day-info">
+<div class="date">Donnerstag, 19. Februar 2026</div>
+<div class="title">Masseinheiten – Länge, Gewicht, Zeit, Hohlmasse</div>
+<div class="tags"><span class="tag tag-mass">Grössen</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(11)" id="chk11">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Masseinheiten umwandeln ist reine Übungssache – heute wirst du darin sicher!» 📏</div>
+
+<div class="th">
+<h4>Längenmasse</h4>
+<p>1 km = 1'000 m | 1 m = 100 cm = 1'000 mm | 1 cm = 10 mm</p>
+<h4>Gewichte</h4>
+<p>1 t = 1'000 kg | 1 kg = 1'000 g | 1 g = 1'000 mg</p>
+<h4>Hohlmasse</h4>
+<p>1 l = 10 dl = 100 cl = 1'000 ml &nbsp;|&nbsp; <strong>1 dm³ = 1 l</strong> &nbsp;|&nbsp; <strong>1 cm³ = 1 ml</strong></p>
+<h4>Zeit</h4>
+<p>1 d = 24 h | 1 h = 60 min | 1 min = 60 s</p>
+</div>
+
+<div class="tip">
+<ul>
+<li>Stelle dir eine <strong>Treppe</strong> vor: Eine Stufe = ×10 oder ÷10</li>
+<li>Trick bei Zeitrechnung: 1 h 45 min + 2 h 30 min → erst h addieren (3h), dann min (75 min = 1h 15min) → <strong>4 h 15 min</strong></li>
+</ul>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 11</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Wandle um.</div>
+<div class="sub">a) 3.5 km = __ m &nbsp;b) 4'250 g = __ kg &nbsp;c) 2.5 h = __ min &nbsp;d) 0.45 l = __ cl<br>e) 85 mm = __ cm &nbsp;f) 2 t 350 kg = __ kg &nbsp;g) 3'600 s = __ h &nbsp;h) 7.5 dl = __ ml</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 3'500 &nbsp;<strong>b)</strong> 4.25 &nbsp;<strong>c)</strong> 150 &nbsp;<strong>d)</strong> 45 &nbsp;<strong>e)</strong> 8.5 &nbsp;<strong>f)</strong> 2'350 &nbsp;<strong>g)</strong> 1 &nbsp;<strong>h)</strong> 750
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Rechne mit Grössen.</div>
+<div class="sub">a) 3 h 45 min + 2 h 30 min &nbsp;b) 5 kg − 750 g &nbsp;c) Film 1 h 52 min, Start 20:15 → Ende?<br>d) 3.5 l − 800 ml &nbsp;e) 7 km 300 m + 5 km 850 m</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>6 h 15 min</strong> &nbsp;<strong>b)</strong> <strong>4 kg 250 g</strong> &nbsp;<strong>c)</strong> <strong>22:07 Uhr</strong><br>
+<strong>d)</strong> 3'500 − 800 = <strong>2'700 ml = 2.7 l</strong> &nbsp;<strong>e)</strong> 12 km 1'150 m = <strong>13 km 150 m</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 12 ============================== -->
+<div class="day" id="day12">
+<div class="day-header" onclick="toggleDay(12)">
+<div class="day-num c12">12</div>
+<div class="day-info">
+<div class="date">Freitag, 20. Februar 2026</div>
+<div class="title">Flächen- & Raummasse + Umwandlung intensiv</div>
+<div class="tags"><span class="tag tag-mass">Grössen</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(12)" id="chk12">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Flächenmasse ×100, Raummasse ×1'000 – merk dir das und du bist unschlagbar!» 💯</div>
+
+<div class="th">
+<h4>Flächenmasse (Faktor ×100!)</h4>
+<p>1 km² = 1'000'000 m² | 1 m² = 100 dm² = 10'000 cm² | 1 dm² = 100 cm² | 1 cm² = 100 mm²</p>
+<h4>Raummasse (Faktor ×1'000!)</h4>
+<p>1 m³ = 1'000 dm³ | 1 dm³ = 1'000 cm³ | 1 cm³ = 1'000 mm³</p>
+<h4>Wichtige Verbindung</h4>
+<p><strong>1 dm³ = 1 Liter</strong> &nbsp;|&nbsp; <strong>1 cm³ = 1 ml</strong> &nbsp;|&nbsp; <strong>1 m³ = 1'000 Liter</strong></p>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 12</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Wandle um.</div>
+<div class="sub">a) 3 m² = __ cm² &nbsp;b) 5'000 cm² = __ dm² &nbsp;c) 7 dm³ = __ ml &nbsp;d) 2.5 dm³ = __ cm³<br>e) 0.5 m³ = __ l &nbsp;f) 450 cm² = __ dm² &nbsp;g) 3.2 m² = __ dm² &nbsp;h) 8'000 cm³ = __ dm³</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 30'000 &nbsp;<strong>b)</strong> 50 &nbsp;<strong>c)</strong> 7'000 &nbsp;<strong>d)</strong> 2'500<br>
+<strong>e)</strong> 500 &nbsp;<strong>f)</strong> 4.5 &nbsp;<strong>g)</strong> 320 &nbsp;<strong>h)</strong> 8
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Textaufgabe. Ein Schwimmbecken ist 25 m × 12.5 m × 2 m.</div>
+<div class="sub">a) V in m³? &nbsp;b) In Litern? &nbsp;c) Füllung 50'000 l/h → wie lange bis voll?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>625 m³</strong> &nbsp;<strong>b)</strong> <strong>625'000 l</strong> &nbsp;<strong>c)</strong> 625'000 ÷ 50'000 = <strong>12.5 h = 12 h 30 min</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 13 ============================== -->
+<div class="day" id="day13">
+<div class="day-header" onclick="toggleDay(13)">
+<div class="day-num c13">13</div>
+<div class="day-info">
+<div class="date">Samstag, 21. Februar 2026</div>
+<div class="title">Proportionalität & Dreisatz</div>
+<div class="tags"><span class="tag tag-mass">Grössen</span><span class="tag tag-text">Sachrechnen</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(13)" id="chk13">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Der Dreisatz löst jede Verhältnisaufgabe – lerne ihn und du gewinnst Punkte!» 📈</div>
+
+<div class="th">
+<h4>Direkte Proportionalität (je mehr → desto mehr)</h4>
+<p>Schritt 1: Gegeben → Schritt 2: Auf 1 rechnen (÷) → Schritt 3: Auf x rechnen (×)</p>
+<h4>Umgekehrte Proportionalität (je mehr → desto weniger)</h4>
+<p>Gesamtarbeit = Anzahl × Zeit pro Einheit. Dann: Neue Zeit = Gesamtarbeit ÷ Neue Anzahl</p>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 13</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Direkter Dreisatz.</div>
+<div class="sub">a) 5 kg Äpfel = 12.50 Fr. → 8 kg = ?<br>b) 200 km → 16 l Benzin → 350 km = ?<br>c) Rezept für 4: 300 g Mehl → für 10 Personen?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 1 kg=2.50 → 8×2.50 = <strong>20.00 Fr.</strong><br>
+<strong>b)</strong> 1 km=0.08 l → 350×0.08 = <strong>28 l</strong><br>
+<strong>c)</strong> 1 Person=75 g → 10×75 = <strong>750 g</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Umgekehrte Proportionalität.</div>
+<div class="sub">a) 3 Maler → 8 h. Wie lange brauchen 6 Maler?<br>b) Vorrat für 15 Personen → 12 Tage. Für 20 Personen?<br>c) 4 Pumpen leeren Pool in 6 h. Wie lange mit 8 Pumpen?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 24÷6 = <strong>4 h</strong> &nbsp;<strong>b)</strong> 180÷20 = <strong>9 Tage</strong> &nbsp;<strong>c)</strong> 24÷8 = <strong>3 h</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Wertetabelle erstellen.</div>
+<div class="sub">2 kg Mehl kosten 3.60 Fr. Erstelle eine Wertetabelle für 1, 2, 3, 5, 8, 10 kg.</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+1 kg = 1.80 Fr.<br>
+<strong>1→1.80 | 2→3.60 | 3→5.40 | 5→9.00 | 8→14.40 | 10→18.00</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 14 ============================== -->
+<div class="day" id="day14">
+<div class="day-header" onclick="toggleDay(14)">
+<div class="day-num c14">14</div>
+<div class="day-info">
+<div class="date">Sonntag, 22. Februar 2026</div>
+<div class="title">Anteile, Kombinatorik & Mittelwert</div>
+<div class="tags"><span class="tag tag-mass">Grössen</span><span class="tag tag-text">Sachrechnen</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(14)" id="chk14">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Noch 3 Tage! Heute kommen die letzten neuen Themen – dann nur noch üben!» 🎯</div>
+
+<div class="th">
+<h4>Anteile</h4>
+<div class="math">3/5 von 200 = 200 ÷ 5 × 3 = 120</div>
+<h4>Kombinatorik (Produktregel)</h4>
+<p>m Möglichkeiten × n Möglichkeiten = <strong>m × n</strong> Kombinationen total</p>
+<h4>Mittelwert</h4>
+<div class="math">Mittelwert = Summe aller Werte ÷ Anzahl der Werte</div>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 14</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Anteile berechnen.</div>
+<div class="sub">a) 3/4 von 480 &nbsp;b) 2/5 von 75 Fr. &nbsp;c) 5/8 von 2 km (in m) &nbsp;d) 7/10 von 1 h (in min)</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>360</strong> &nbsp;<strong>b)</strong> <strong>30 Fr.</strong> &nbsp;<strong>c)</strong> <strong>1'250 m</strong> &nbsp;<strong>d)</strong> <strong>42 min</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Kombinatorik.</div>
+<div class="sub">a) 3 T-Shirts, 4 Hosen → Outfits? &nbsp;b) 3 Vorspeisen, 4 Hauptgerichte, 2 Desserts → Menüs?<br>c) Zweistellige Zahlen aus {1,3,5} ohne Wiederholung? &nbsp;d) 4 Kinder in einer Reihe → Möglichkeiten?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>12</strong> &nbsp;<strong>b)</strong> <strong>24</strong> &nbsp;<strong>c)</strong> 3×2 = <strong>6</strong> &nbsp;<strong>d)</strong> 4×3×2×1 = <strong>24</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Mittelwert.</div>
+<div class="sub">a) Temps: 8°, 12°, 15°, 11°, 9°, 14°, 8° → Mittelwert?<br>b) Notenschnitt 5.0 gesucht. Bisherige: 4.5, 5.5, 4.0, 5.0. Welche 5. Note?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 77÷7 = <strong>11°C</strong><br>
+<strong>b)</strong> Ziel: 5×5.0=25, bisher: 19.0 → Note = <strong>6.0</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 15 ============================== -->
+<div class="day" id="day15">
+<div class="day-header" onclick="toggleDay(15)">
+<div class="day-num c15">15</div>
+<div class="day-info">
+<div class="date">Montag, 23. Februar 2026</div>
+<div class="title">Textaufgaben Intensiv</div>
+<div class="tags"><span class="tag tag-text">Sachrechnen</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(15)" id="chk15">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Textaufgaben sind die Königsdisziplin – heute trainierst du wie ein Prüfungsprofi!» 👑</div>
+
+<div class="th">
+<h4>Strategie für Textaufgaben</h4>
+<ol>
+<li><strong>Lesen</strong> – Text 2× durchlesen</li>
+<li><strong>Frage</strong> – Was wird gesucht?</li>
+<li><strong>Gegeben</strong> – Wichtige Zahlen/Infos herausschreiben</li>
+<li><strong>Rechnen</strong> – Rechnung aufstellen & lösen</li>
+<li><strong>Antwortsatz</strong> – Vollständiger Satz MIT Einheit!</li>
+</ol>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Tagesübungen – Tag 15 (6 Textaufgaben!)</h4>
+
+<div class="exercise">
+<div class="q">Aufgabe 1: Gartenzaun.</div>
+<div class="sub">Rechteckiger Garten 25 m × 18 m. Ein Meter Zaun = 45 Fr. a) Zaunlänge? b) Gesamtkosten? c) Fläche?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 2×(25+18) = <strong>86 m</strong> &nbsp;<strong>b)</strong> 86×45 = <strong>3'870 Fr.</strong> &nbsp;<strong>c)</strong> 25×18 = <strong>450 m²</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 2: Sparen.</div>
+<div class="sub">Anna spart 35 Fr./Monat, hat 180 Fr. Velo kostet 495 Fr. a) Wie viel fehlt? b) Wie viele Monate?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 495−180 = <strong>315 Fr.</strong> &nbsp;<strong>b)</strong> 315÷35 = <strong>9 Monate</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 3: Freibad.</div>
+<div class="sub">Erwachsene 8 Fr., Kinder 5 Fr. Samstag: 120 Erwachsene, 85 Kinder. a) Einnahmen? b) 3/5 der Kinder kaufen Glace (3.50 Fr.) → Glace-Einnahmen?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 960+425 = <strong>1'385 Fr.</strong> &nbsp;<strong>b)</strong> 51×3.50 = <strong>178.50 Fr.</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 4: Holzkisten.</div>
+<div class="sub">Kiste 60×40×30 cm. Lagerraum 2.4×1.2×1.2 m. Passen 12 Kisten hinein? Begründe!</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+240÷60=4 Reihen, 120÷40=3 nebeneinander = 12 pro Schicht à 30 cm. <strong>Ja!</strong> (Platz für 48 Kisten)
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 5: Wanderung.</div>
+<div class="sub">Start 9:30. Aufstieg 3 h zum See. Pause 45 min. Weiter 1 h 50 min zum Gipfel. 30 min Pause. Abstieg = 2/3 der Aufstiegszeit. a) Aufstiegszeit total? b) Ankunft Gipfel? c) Abstiegszeit? d) Rückkehr?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> 3h + 1h50 = <strong>4 h 50 min</strong><br>
+<strong>b)</strong> 9:30+3h=12:30+45min=13:15+1:50 = <strong>15:05</strong><br>
+<strong>c)</strong> 290 min × 2/3 ≈ <strong>193 min ≈ 3 h 13 min</strong><br>
+<strong>d)</strong> 15:05+0:30+3:13 = <strong>18:48</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">Aufgabe 6: Bäckerei (Dreisatz).</div>
+<div class="sub">60 Brötchen: 3.6 kg Mehl, 1.5 l Milch. a) Mehl für 100? b) Milch für 40? c) Max. Brötchen mit 12 kg Mehl?</div>
+<details><summary>📖 Lösung anzeigen</summary><div class="sol">
+<strong>a)</strong> <strong>6 kg</strong> &nbsp;<strong>b)</strong> <strong>1 l</strong> &nbsp;<strong>c)</strong> 12÷0.06 = <strong>200</strong>
+</div></details>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 16 ============================== -->
+<div class="day" id="day16">
+<div class="day-header" onclick="toggleDay(16)">
+<div class="day-num c16">16</div>
+<div class="day-info">
+<div class="date">Dienstag, 24. Februar 2026</div>
+<div class="title">Generalrepetition – Alle Themen</div>
+<div class="tags"><span class="tag tag-arith">Arithmetik</span><span class="tag tag-geo">Geometrie</span><span class="tag tag-mass">Grössen</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(16)" id="chk16">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Morgen ist es soweit! Heute nochmals alles durchgehen – konzentriert und ruhig.» 🧘</div>
+
+<div class="tip">
+<p><strong>Heute KEIN neuer Stoff!</strong> Gehe deine bisherigen Übungen durch. Löse Aufgaben, bei denen du Fehler gemacht hast, nochmals. Fokussiere auf deine Schwachstellen.</p>
+</div>
+
+<div class="ex-block">
+<h4>🏋️ Schnelltest – 1 Aufgabe pro Thema (15 Minuten!)</h4>
+
+<div class="exercise">
+<div class="q">1. Kopfrechnen: 36 × 25 =</div>
+<details><summary>📖 Lösung</summary><div class="sol"><strong>900</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">2. Teilbarkeit: Ist 2'376 durch 8 teilbar?</div>
+<details><summary>📖 Lösung</summary><div class="sol">376÷8=47 → <strong>Ja ✅</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">3. Brüche: 5/6 − 1/4 =</div>
+<details><summary>📖 Lösung</summary><div class="sol">10/12 − 3/12 = <strong>7/12</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">4. Dezimal: 7/8 als Dezimalzahl?</div>
+<details><summary>📖 Lösung</summary><div class="sol"><strong>0.875</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">5. Gleichung: (☐ + 7) × 3 = 48</div>
+<details><summary>📖 Lösung</summary><div class="sol">☐+7=16 → ☐ = <strong>9</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">6. Fläche: Rechteck 15 cm × 8 cm → U und A?</div>
+<details><summary>📖 Lösung</summary><div class="sol">U=<strong>46 cm</strong>, A=<strong>120 cm²</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">7. Volumen: Würfel a=5 cm → V?</div>
+<details><summary>📖 Lösung</summary><div class="sol"><strong>125 cm³</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">8. Masseinheiten: 3.5 m² = __ cm²</div>
+<details><summary>📖 Lösung</summary><div class="sol"><strong>35'000 cm²</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">9. Dreisatz: 4 kg = 10 Fr. → 7 kg = ?</div>
+<details><summary>📖 Lösung</summary><div class="sol">1 kg=2.50 → 7×2.50 = <strong>17.50 Fr.</strong></div></details>
+</div>
+<div class="exercise">
+<div class="q">10. Kombinatorik: 4 Farben, 3 Formen → Möglichkeiten?</div>
+<details><summary>📖 Lösung</summary><div class="sol">4×3 = <strong>12</strong></div></details>
+</div>
+</div>
+
+<div class="tip">
+<h4>🌙 Checkliste für morgen</h4>
+<ul>
+<li>☐ Geodreieck einpacken</li>
+<li>☐ Zirkel einpacken</li>
+<li>☐ Lineal einpacken</li>
+<li>☐ Kugelschreiber (Geometrie: Bleistift)</li>
+<li>☐ Radiergummi</li>
+<li>☐ Genug geschlafen (mind. 9 h!)</li>
+<li>☐ Gesundes Frühstück essen</li>
+<li>☐ Pünktlich sein</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ============================== DAY 17 ============================== -->
+<div class="day" id="day17">
+<div class="day-header" onclick="toggleDay(17)">
+<div class="day-num c17">🎯</div>
+<div class="day-info">
+<div class="date">Mittwoch, 25. Februar 2026</div>
+<div class="title">PRÜFUNGSTAG – Probeprüfung & letzte Tipps</div>
+<div class="tags"><span class="tag tag-exam">Prüfungstag</span></div>
+</div>
+<div class="day-check" onclick="event.stopPropagation();checkDay(17)" id="chk17">✓</div>
+<div class="day-toggle">▼</div>
+</div>
+<div class="day-body">
+<div class="motivation">«Du hast 17 Tage hart gearbeitet. Du bist bereit. Gib dein Bestes – du schaffst das!» 🌟🍀🎉</div>
+
+<div class="tip">
+<h4>🔑 Die 10 wichtigsten Prüfungstipps</h4>
+<ol>
+<li><strong>Jede Aufgabe 2× lesen</strong> – Flüchtigkeitsfehler vermeiden!</li>
+<li><strong>Immer den Rechenweg aufschreiben</strong> – auch bei Kopfrechnen</li>
+<li><strong>Ergebnis überprüfen:</strong> Ist es realistisch? Stimmt die Einheit?</li>
+<li><strong>Kein Taschenrechner!</strong></li>
+<li><strong>Zeitmanagement:</strong> 60 min – bleib nicht zu lang hängen</li>
+<li><strong>Geometrie:</strong> Sauber zeichnen mit Lineal/Geodreieck</li>
+<li><strong>Textaufgaben:</strong> Antwortsatz mit Einheit!</li>
+<li><strong>Schwierige Aufgabe?</strong> Überspringe sie und komm am Ende zurück</li>
+<li><strong>Kontrollrunde:</strong> Letzte 5 min zum Überprüfen nutzen</li>
+<li><strong>Ruhig bleiben:</strong> Du hast 17 Tage geübt – du kannst das! 💪</li>
+</ol>
+</div>
+
+<div class="ex-block" style="border-color: var(--err);">
+<h4 style="color:var(--err);">📋 PROBEPRÜFUNG – 60 Minuten, kein Taschenrechner!</h4>
+
+<div class="exercise">
+<div class="q">P1 (3P): Berechne mit Rechenweg.</div>
+<div class="sub">a) 847 + 2'956 − 1'083 &nbsp;b) 36 × 25 &nbsp;c) 5'400 ÷ 45</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> <strong>2'720</strong> &nbsp;<strong>b)</strong> <strong>900</strong> &nbsp;<strong>c)</strong> <strong>120</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P2 (3P): Brüche.</div>
+<div class="sub">a) 5/6 − 1/4 &nbsp;b) 7/8 als Dezimalzahl &nbsp;c) Ordne: 2/3, 5/8, 3/4</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> <strong>7/12</strong> &nbsp;<strong>b)</strong> <strong>0.875</strong> &nbsp;<strong>c)</strong> <strong>5/8 < 2/3 < 3/4</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P3 (3P): Masseinheiten.</div>
+<div class="sub">a) 3.2 km = __ m &nbsp;b) 4'500 ml = __ l &nbsp;c) 2 m² 35 dm² = __ dm² &nbsp;d) 3 h 20 min = __ min &nbsp;e) 2.5 dm³ = __ cm³ &nbsp;f) 0.75 t = __ kg</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> 3'200 &nbsp;<strong>b)</strong> 4.5 &nbsp;<strong>c)</strong> 235 &nbsp;<strong>d)</strong> 200 &nbsp;<strong>e)</strong> 2'500 &nbsp;<strong>f)</strong> 750
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P4 (3P): Geometrie. Rechteck 20×15 m + angrenzendes Quadrat 15 m.</div>
+<div class="sub">a) Gesamtfläche? &nbsp;b) Umfang der Gesamtfigur?</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> 300 + 225 = <strong>525 m²</strong> &nbsp;<strong>b)</strong> ~<strong>90 m</strong> (Aussenkanten zählen)
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P5 (3P): Schwimmbecken 25 × 12.5 × 2 m.</div>
+<div class="sub">a) V in m³? &nbsp;b) In Litern? &nbsp;c) Füllung 50'000 l/h → Zeit?</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> <strong>625 m³</strong> &nbsp;<strong>b)</strong> <strong>625'000 l</strong> &nbsp;<strong>c)</strong> <strong>12 h 30 min</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P6 (3P): Dreisatz. 60 Brötchen brauchen 3.6 kg Mehl.</div>
+<div class="sub">a) Mehl für 100 Brötchen? &nbsp;b) Max. Brötchen mit 12 kg Mehl?</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> <strong>6 kg</strong> &nbsp;<strong>b)</strong> <strong>200 Brötchen</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P7 (2P): Kombinatorik. 3 Vorspeisen, 4 Hauptgerichte, 2 Desserts.</div>
+<div class="sub">a) Menüs (je 1)? &nbsp;b) Ohne Vorspeise?</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> <strong>24</strong> &nbsp;<strong>b)</strong> <strong>8</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P8 (2P): Gleichung lösen.</div>
+<div class="sub">a) ☐ × 8 − 15 = 57 &nbsp;b) 840 ÷ ☐ = 35</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> ☐ = <strong>9</strong> &nbsp;<strong>b)</strong> ☐ = <strong>24</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P9 (3P): Textaufgabe. Familie am Freibad: 2 Erwachsene (8 Fr.), 3 Kinder (5 Fr.). Sie kaufen 4 Getränke à 3.50 Fr. und 2 Glace à 4.20 Fr.</div>
+<div class="sub">a) Gesamtkosten? &nbsp;b) Sie bezahlen mit 100 Fr. Rückgeld?</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+Eintritt: 2×8+3×5 = 16+15 = 31 Fr.<br>
+Getränke: 4×3.50 = 14 Fr. | Glace: 2×4.20 = 8.40 Fr.<br>
+<strong>a)</strong> 31+14+8.40 = <strong>53.40 Fr.</strong><br>
+<strong>b)</strong> 100−53.40 = <strong>46.60 Fr.</strong>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q">P10 (3P): Zahlenmuster & Bruch.</div>
+<div class="sub">a) Folge fortsetzen: 2, 5, 11, 23, 47, … (2 weitere)<br>b) 3/5 von 450 = ?<br>c) Mittelwert von 12, 18, 7, 23, 15 = ?</div>
+<details><summary>📖 Lösung</summary><div class="sol">
+<strong>a)</strong> ×2+1: 95, <strong>191</strong><br>
+<strong>b)</strong> 450÷5×3 = <strong>270</strong><br>
+<strong>c)</strong> 75÷5 = <strong>15</strong>
+</div></details>
+</div>
+</div>
+
+<div class="block" style="background:#fef2f2;border:2px solid #fca5a5;text-align:center;margin-top:1.5rem;">
+<h3 style="color:var(--err);">🍀 Viel Erfolg an der Gymiprüfung! 🍀</h3>
+<p style="font-size:1.1rem;">Du hast 17 Tage lang hart gearbeitet und bist bestens vorbereitet.<br>Bleib ruhig, lies genau und zeig, was du kannst!</p>
+<p style="font-size:2rem;margin-top:.5rem;">💪🏆📚</p>
+</div>
+</div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+<p><strong>📚 17-Tage Lernplan – Gymiprüfung ZAP1 Mathematik</strong></p>
+<p>Basierend auf den <a href="https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung/pruefung-fuer-das-langgymnasium.html" target="_blank">offiziellen Prüfungsanforderungen</a> der Bildungsdirektion Zürich</p>
+<p style="margin-top:.5rem;"><a href="https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung/pruefung-fuer-das-langgymnasium.html" target="_blank">🔗 Alte Prüfungen herunterladen</a></p>
+</footer>
+
+<script>
+// Days data
+const DAYS=[
+{d:'2026-02-09',t:'Grundoperationen'},
+{d:'2026-02-10',t:'Teilbarkeit & Runden'},
+{d:'2026-02-11',t:'Brüche Grundlagen'},
+{d:'2026-02-12',t:'Brüche Operationen'},
+{d:'2026-02-13',t:'Dezimalzahlen'},
+{d:'2026-02-14',t:'Repetition Woche 1'},
+{d:'2026-02-15',t:'Geometrie Grundlagen'},
+{d:'2026-02-16',t:'Fläche & Volumen'},
+{d:'2026-02-17',t:'Körper & Netze'},
+{d:'2026-02-18',t:'Symmetrie & Koordinaten'},
+{d:'2026-02-19',t:'Masseinheiten'},
+{d:'2026-02-20',t:'Flächen-/Raummasse'},
+{d:'2026-02-21',t:'Proportionalität'},
+{d:'2026-02-22',t:'Anteile & Kombinatorik'},
+{d:'2026-02-23',t:'Textaufgaben'},
+{d:'2026-02-24',t:'Generalrepetition'},
+{d:'2026-02-25',t:'PRÜFUNGSTAG'}
+];
+
+// Load saved state
+let completed = JSON.parse(localStorage.getItem('zap1_completed')||'[]');
+
+// Build nav
+const nav = document.getElementById('navInner');
+DAYS.forEach((day,i) => {
+    const a = document.createElement('a');
+    a.href = '#day'+(i+1);
+    a.textContent = 'Tag '+(i+1);
+    a.id = 'nav'+(i+1);
+    if(completed.includes(i+1)) a.classList.add('done');
+    nav.appendChild(a);
+});
+
+// Build progress dots
+const pd = document.getElementById('progDays');
+DAYS.forEach((day,i) => {
+    const d = document.createElement('div');
+    d.className = 'pd';
+    d.textContent = i+1;
+    d.id = 'pd'+(i+1);
+    d.onclick = () => { document.getElementById('day'+(i+1)).scrollIntoView({behavior:'smooth'}); };
+    pd.appendChild(d);
+});
+
+// Countdown
+function updateCountdown(){
+    const target = new Date('2026-02-25T08:00:00');
+    const now = new Date();
+    const diff = target - now;
+    if(diff <= 0) {
+        document.getElementById('cd-days').textContent = '0';
+        document.getElementById('cd-hrs').textContent = '0';
+        document.getElementById('cd-min').textContent = '0';
+        return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hrs = Math.floor((diff % 86400000) / 3600000);
+    const min = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hrs').textContent = hrs;
+    document.getElementById('cd-min').textContent = min;
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+// Highlight today
+const today = new Date().toISOString().split('T')[0];
+DAYS.forEach((day,i) => {
+    if(day.d === today) {
+        document.getElementById('pd'+(i+1)).classList.add('today');
+        document.getElementById('nav'+(i+1)).classList.add('active');
+        // Auto-open today's card
+        setTimeout(() => toggleDay(i+1), 300);
+    }
+});
+
+// Toggle day
+function toggleDay(n) {
+    const el = document.getElementById('day'+n);
+    el.classList.toggle('open');
+}
+
+// Check day
+function checkDay(n) {
+    const chk = document.getElementById('chk'+n);
+    if(completed.includes(n)) {
+        completed = completed.filter(x => x !== n);
+        chk.classList.remove('checked');
+    } else {
+        completed.push(n);
+        chk.classList.add('checked');
+    }
+    localStorage.setItem('zap1_completed', JSON.stringify(completed));
+    updateProgress();
+}
+
+// Update progress
+function updateProgress() {
+    const pct = Math.round(completed.length / 17 * 100);
+    document.getElementById('progBar').style.width = pct+'%';
+    document.getElementById('progBar').textContent = pct+'%';
+    document.getElementById('progText').textContent = completed.length+' / 17 Tage';
+    
+    DAYS.forEach((_,i) => {
+        const pdEl = document.getElementById('pd'+(i+1));
+        const navEl = document.getElementById('nav'+(i+1));
+        const chkEl = document.getElementById('chk'+(i+1));
+        if(completed.includes(i+1)) {
+            pdEl.classList.add('completed');
+            navEl.classList.add('done');
+            chkEl.classList.add('checked');
+        } else {
+            pdEl.classList.remove('completed');
+            navEl.classList.remove('done');
+            chkEl.classList.remove('checked');
+        }
+    });
+}
+updateProgress();
+</script>
+</body>
+</html>
